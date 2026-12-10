@@ -3,3 +3,5 @@ venv/
 cache/
 __pycache__/
 *.pdf
+.streamlit/secrets.toml
+.env

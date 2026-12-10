@@ -8,3 +8,5 @@ numpy
 python-docx
 pytesseract
 pillow
+supabase
+streamlit-cookies-controller

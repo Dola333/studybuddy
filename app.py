@@ -12,6 +12,8 @@ from openai import OpenAI
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
+from auth import logout, require_login
+
 # ---------- Settings ----------
 EMBED_MODEL = "intfloat/multilingual-e5-small"  # English and Bangla
 TOP_K = 5
@@ -59,7 +61,7 @@ st.markdown(
         border: 1px solid #fff; border-radius: 10px; background: #000; color: #fff;}
     div.stButton > button:hover, div.stFormSubmitButton > button:hover {background: #fff; color: #000;}
     [data-testid="stChatInput"] {border-radius: 14px;}
-        span[data-baseweb="tag"] {background: #222 !important; border: 1px solid #fff;}
+    span[data-baseweb="tag"] {background: #222 !important; border: 1px solid #fff;}
     span[data-baseweb="tag"] span {color: #fff !important;}
     </style>
     """,
@@ -450,6 +452,9 @@ def render_tools(api_key, chunks, emb):
                 st.markdown(c["back"])
 
 
+# ---------- Login ----------
+user = require_login()
+
 # ---------- State ----------
 st.session_state.setdefault("messages", [])
 st.session_state.setdefault("pending", None)
@@ -457,6 +462,9 @@ st.session_state.setdefault("pending", None)
 # ---------- Sidebar ----------
 with st.sidebar:
     st.markdown("### StudyBuddy")
+    st.caption(f"Signed in as {user.email}")
+    if st.button("Sign out", use_container_width=True):
+        logout()
     st.caption("Upload your notes, books and screenshots. Ask, practice and revise in English or Bangla.")
     uploaded = st.file_uploader(
         "Upload files", type=["pdf", "docx", "png", "jpg", "jpeg"], accept_multiple_files=True

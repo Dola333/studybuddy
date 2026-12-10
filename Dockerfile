@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Download the embedding model at build time so the app starts fast
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small')"
 
-COPY app.py .
+COPY app.py auth.py ./
 COPY .streamlit .streamlit
 
 ENV CACHE_DIR=/app/cache
